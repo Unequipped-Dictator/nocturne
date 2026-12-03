@@ -1,0 +1,99 @@
+<resources>
+    <string name="app_name">Nocturne</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_library">Library</string>
+
+    <!-- Permissions & Onboarding -->
+    <string name="permission_title">Your music, completely private</string>
+    <string name="permission_subtitle">Nocturne reads audio files directly from your device storage. Zero cloud uploads, zero tracking.</string>
+    <string name="permission_grant_button">Allow Audio Access</string>
+    <string name="permission_open_settings">Open App Settings</string>
+    <string name="permission_denied_hint">Storage permission is needed to discover your local FLAC, ALAC, MP3, and M4A tracks.</string>
+
+    <!-- Home -->
+    <string name="home_greeting_morning">Good morning</string>
+    <string name="home_greeting_afternoon">Good afternoon</string>
+    <string name="home_greeting_evening">Good evening</string>
+    <string name="home_greeting_night">Late night listening</string>
+    <string name="home_privacy_badge">100% Offline · Zero Tracking</string>
+    <string name="home_rescan">Rescan Library</string>
+    <string name="home_quick_favorites">Favorites</string>
+    <string name="home_quick_recent">Recently Played</string>
+    <string name="home_quick_lossless">Lossless Audio</string>
+    <string name="home_quick_shuffle_all">Shuffle All</string>
+    <string name="home_recently_added">Recently Added</string>
+    <string name="home_jump_back_in">Jump Back In</string>
+    <string name="home_empty_title">No audio files found</string>
+    <string name="home_empty_subtitle">Add FLAC, ALAC, MP3, M4A, OGG, or WAV files to your device Music or Downloads folder, then tap Rescan.</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">Search songs, artists, albums, folders</string>
+    <string name="search_clear">Clear search</string>
+    <string name="search_empty_prompt">Find anything in your offline library</string>
+    <string name="search_no_results">No matches for "%1$s"</string>
+    <string name="search_filter_all">All</string>
+    <string name="search_filter_tracks">Tracks</string>
+    <string name="search_filter_albums">Albums</string>
+    <string name="search_filter_artists">Artists</string>
+    <string name="search_filter_playlists">Playlists</string>
+
+    <!-- Library -->
+    <string name="library_title">Your Library</string>
+    <string name="library_create_playlist">New Playlist</string>
+    <string name="library_tab_playlists">Playlists</string>
+    <string name="library_tab_songs">Songs</string>
+    <string name="library_tab_albums">Albums</string>
+    <string name="library_tab_artists">Artists</string>
+    <string name="library_tab_folders">Folders</string>
+    <string name="library_tab_favorites">Favorites</string>
+    <string name="library_sort">Sort</string>
+    <string name="library_no_playlists">No custom playlists yet</string>
+    <string name="library_no_playlists_hint">Tap + to build a collection from your local tracks.</string>
+    <string name="library_no_favorites">No favorites yet</string>
+    <string name="library_no_favorites_hint">Tap the heart icon on any track to save it here.</string>
+
+    <!-- Playlists & Actions -->
+    <string name="playlist_create_title">Create Playlist</string>
+    <string name="playlist_rename_title">Rename Playlist</string>
+    <string name="playlist_name_hint">Playlist name</string>
+    <string name="action_create">Create</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_play_all">Play All</string>
+    <string name="action_shuffle">Shuffle</string>
+    <string name="action_play_next">Play Next</string>
+    <string name="action_add_to_queue">Add to Queue</string>
+    <string name="action_add_to_playlist">Add to Playlist</string>
+    <string name="action_favorite_add">Add to Favorites</string>
+    <string name="action_favorite_remove">Remove from Favorites</string>
+    <string name="action_go_to_album">Go to Album</string>
+    <string name="action_go_to_artist">Go to Artist</string>
+    <string name="action_track_info">Audio File Info</string>
+    <string name="action_remove_from_playlist">Remove from Playlist</string>
+
+    <!-- Player, Queue & Lyrics -->
+    <string name="player_playing_from">PLAYING FROM</string>
+    <string name="player_now_playing">Now Playing</string>
+    <string name="player_queue_tab">Queue</string>
+    <string name="player_lyrics_tab">Lyrics</string>
+    <string name="player_up_next">Up Next</string>
+    <string name="player_clear_queue">Clear Up Next</string>
+    <string name="player_no_lyrics">No lyrics embedded or .lrc file found</string>
+    <string name="player_no_lyrics_hint">Place a matching .lrc file beside the audio track or embed lyrics tags to display them here.</string>
+    <string name="player_lyrics_synced_badge">Synced .LRC</string>
+    <string name="player_lyrics_embedded_badge">Embedded</string>
+    <string name="player_gapless_badge">Gapless</string>
+    <string name="cd_play_pause">Play or pause</string>
+    <string name="cd_previous">Previous track</string>
+    <string name="cd_next">Next track</string>
+    <string name="cd_shuffle">Toggle shuffle</string>
+    <string name="cd_repeat">Cycle repeat mode</string>
+    <string name="cd_favorite">Toggle favorite</string>
+    <string name="cd_collapse">Collapse player</string>
+    <string name="cd_more_options">Track options</string>
+    <string name="cd_album_art">Album artwork</string>
+</resources>

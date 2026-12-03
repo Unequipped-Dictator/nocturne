@@ -1,0 +1,6 @@
+{
+  "name": "Nocturne",
+  "description": "Offline-first, zero-tracking Android music player supporting lossless FLAC & ALAC, gapless playback, synced lyrics, and dynamic album-art dark theming.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
