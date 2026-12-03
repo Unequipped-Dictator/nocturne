@@ -26,12 +26,14 @@ object DynamicPaletteExtractor {
         context: Context,
         albumId: Long,
         artUri: Uri?,
+        trackUri: Uri? = null,
     ): DynamicTrackColors {
         cache.get(albumId)?.let { return it }
-        if (artUri == null) return DynamicTrackColors()
+        if (artUri == null && trackUri == null) return DynamicTrackColors()
 
         return withContext(Dispatchers.IO) {
-            val bitmap = decodeSampledBitmap(context, artUri) ?: return@withContext DynamicTrackColors()
+            val bitmap = decodeSampledBitmap(context, artUri, trackUri)
+                ?: return@withContext DynamicTrackColors()
             try {
                 val palette = Palette.from(bitmap)
                     .maximumColorCount(12)
@@ -65,18 +67,27 @@ object DynamicPaletteExtractor {
         }
     }
 
-    private fun decodeSampledBitmap(context: Context, uri: Uri): Bitmap? {
-        return runCatching {
-            val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            context.contentResolver.openInputStream(uri)?.use {
-                BitmapFactory.decodeStream(it, null, opts)
-            }
-            val sample = calculateInSampleSize(opts, 96, 96)
-            val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sample }
-            context.contentResolver.openInputStream(uri)?.use {
-                BitmapFactory.decodeStream(it, null, decodeOpts)
-            }
-        }.getOrNull()
+    private fun decodeSampledBitmap(context: Context, artUri: Uri?, trackUri: Uri?): Bitmap? {
+        if (artUri != null) {
+            val fromArtUri = runCatching {
+                val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                context.contentResolver.openInputStream(artUri)?.use {
+                    BitmapFactory.decodeStream(it, null, opts)
+                }
+                val sample = calculateInSampleSize(opts, 96, 96)
+                val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sample }
+                context.contentResolver.openInputStream(artUri)?.use {
+                    BitmapFactory.decodeStream(it, null, decodeOpts)
+                }
+            }.getOrNull()
+            if (fromArtUri != null) return fromArtUri
+        }
+        if (trackUri != null && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+            return runCatching {
+                context.contentResolver.loadThumbnail(trackUri, android.util.Size(128, 128), null)
+            }.getOrNull()
+        }
+        return null
     }
 
     private fun calculateInSampleSize(options: BitmapFactory.Options, reqWidth: Int, reqHeight: Int): Int {

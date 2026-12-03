@@ -193,6 +193,7 @@ class NocturneViewModel(application: Application) : AndroidViewModel(application
                             context = getApplication(),
                             albumId = track.albumId,
                             artUri = track.albumArtUri,
+                            trackUri = track.uri,
                         )
                     } else {
                         DynamicTrackColors()

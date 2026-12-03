@@ -54,6 +54,7 @@ class PlaybackController(
     val state: StateFlow<PlaybackState> = _state.asStateFlow()
 
     private var pendingRestoreDone = false
+    private var pendingControllerAction: ((MediaController) -> Unit)? = null
 
     private val playerListener = object : Player.Listener {
         override fun onIsPlayingChanged(isPlaying: Boolean) {
@@ -118,6 +119,10 @@ class PlaybackController(
                     controller.addListener(playerListener)
                     scope.launch {
                         applySavedPreferences(controller)
+                        pendingControllerAction?.let { action ->
+                            pendingControllerAction = null
+                            action(controller)
+                        }
                         syncFromController()
                         if (controller.isPlaying) startPositionPolling()
                     }
@@ -181,7 +186,24 @@ class PlaybackController(
     ) {
         if (tracks.isEmpty()) return
         val safeIndex = startIndex.coerceIn(0, tracks.lastIndex)
-        val controller = mediaController ?: return
+        val controller = mediaController
+        if (controller == null) {
+            pendingControllerAction = { readyController ->
+                executePlayTracks(readyController, tracks, safeIndex, sourceLabel, startPositionMs)
+            }
+            connect()
+            return
+        }
+        executePlayTracks(controller, tracks, safeIndex, sourceLabel, startPositionMs)
+    }
+
+    private fun executePlayTracks(
+        controller: MediaController,
+        tracks: List<Track>,
+        safeIndex: Int,
+        sourceLabel: String,
+        startPositionMs: Long,
+    ) {
         val items = tracks.map { it.toMediaItem() }
         _state.update { it.copy(queueSourceLabel = sourceLabel, errorMessage = null) }
         controller.setMediaItems(items, safeIndex, startPositionMs)
